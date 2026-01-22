@@ -300,4 +300,94 @@ func (h *HandlerService) Register(comp component.Component, opts []component.Opt
 ````
 也就是说 实际上 会包装一个 service 把comp 放进去之后
 
+通过ExtractHandler 把 方法都抽出来 
+
+要具体阅读 ExtractHandler  首先要看 
+
+````markdown
+// NewService creates a new service
+func NewService(comp Component, opts []Option) *Service {
+	s := &Service{
+		Type:     reflect.TypeOf(comp),
+		Receiver: reflect.ValueOf(comp),
+	}
+
+	// apply options
+	for i := range opts {
+		opt := opts[i]
+		opt(&s.Options)
+	}
+	if name := s.Options.name; name != "" {
+		s.Name = name
+	} else {
+		s.Name = reflect.Indirect(s.Receiver).Type().Name()
+	}
+
+	return s
+}
+````
+
+首先看 Service 的 Type和 Receiver
+
+具体解释一下什么叫 type 和 receiver
+
+comp := &ChatHandler{}
+reflect.TypeOf(comp) // *main.ChatHandler
+
+可见 得到的就是 类名 【当然 在go里这么说政治不正确了】
+
+reflect.ValueOf(comp)
+
+得到的是 真实的实例
+
+用来：
+
+调用方法
+
+作为 method 的 receiver（接收者）
+
+reflect.ValueOf(comp).MethodByName("Join").Call(...)
+
+emmmmmm
+
+````markdown
+// TypeOf returns the reflection [Type] that represents the dynamic type of i.
+// If i is a nil interface value, TypeOf returns nil.
+func TypeOf(i any) Type {
+	return toType(abi.TypeOf(i))
+}
+
+
+
+// ValueOf returns a new Value initialized to the concrete value
+// stored in the interface i. ValueOf(nil) returns the zero Value.
+func ValueOf(i any) Value {
+	if i == nil {
+		return Value{}
+	}
+	return unpackEface(i)
+}
+
+````
+多说两句话
+
+reflect.Value 不是“值”，而是：
+````markdown
+type Value struct {
+	ptr unsafe.Pointer
+	typ *rtype
+	flag flag
+}
+````
+所以实际上是一个指向原对象的指针
+
+以及 元数据 或者说 type 和flag
+
+关于反射的讨论 （包括这个翻译 先到此为止 不然会无穷无尽了）
+
+
+
+
+
+
 
