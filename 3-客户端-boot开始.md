@@ -91,8 +91,13 @@ IL2CPP 是 Unity 的落地工具
 
 另外 Dictionary 的源码 貌似其实可以读一读 但是现在就算了
 
+
+
+
 # 5 IL2CPP
+
 IL2CPP = Intermediate Language To C++
+
 ：Unity 把 C# 代码编译成 IL，然后再把 IL 翻译成 C++，最终再编译成机器码（native code）
 
 Unity 本身支持两种脚本执行方式：
@@ -144,3 +149,13 @@ IL → C++ 源码
 运行时生成代码 | 可以 | 不可以
 泛型 | 动态 | 必须提前“露面”
 调试 | 容易 | 难（先生成 C++ 再调）
+
+# 6 UniTask
+UniTask 是一个为 Unity 专门设计的“超轻量 async/await 任务库”
+
+这个我还不是特别特别能理解 先过去吧
+
+之后用到再说
+
+# 7 经过一个
+
