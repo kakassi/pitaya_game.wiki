@@ -3,22 +3,29 @@ https://pitaya.readthedocs.io/en/latest/communication.html#
 
 这一篇文档，讲述了pitaya通信过程的细节
 
+
 In this section we will describe in detail the communication process between the client and the server. From establishing the connection, sending a request and receiving a response. The example is going to assume the application is running in cluster mode and that the target server is not the same as the one the client is connected to.
 
+````
+本文讲述了通信过程的细节
 
 从建立链接，到 request 和 response
 
 本示例 是假定 application running在 cluster 模式下
 
-并且目标服务器 不是client 
+并且目标服务器 不是client 直接链接的那个
 
 
 
-
+````
 Establishing the connection
 
+````
+建立链接
+````
 
 The overview of what happens when a client connects and makes a request is:
+
 
 
 
