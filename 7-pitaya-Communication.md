@@ -18,6 +18,8 @@ In this section we will describe in detail the communication process between the
 
 
 ````
+
+
 Establishing the connection
 
 ````
@@ -26,7 +28,9 @@ Establishing the connection
 
 The overview of what happens when a client connects and makes a request is:
 
-
+````
+全局视野：当一个客户端链接到服务器，并且发送一个request 到底发生了什么
+````
 
 
 Establish low level connection with acceptor
